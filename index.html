@@ -579,7 +579,7 @@ footer{border-top:1px solid var(--border);padding:3rem 4rem;display:flex;justify
         </a>
       </div>
     </div>
-    <form class="form reveal" id="cform" onsubmit="sendForm(event)">
+    <form class="form reveal" id="cform" action="https://formspree.io/f/xdavzlwr" method="POST" onsubmit="sendForm(event)"></form>
       <div class="frow">
         <div class="fg"><label class="fl">Nombre</label><input class="fi" type="text" placeholder="Tu nombre" required/></div>
         <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="tu@email.com" required/></div>
@@ -684,12 +684,19 @@ function preselectService(val){
 }
 
 // FORM
-function sendForm(e){
+async function sendForm(e){
   e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
   const ok = document.getElementById('fok');
-  ok.style.display='block';
-  e.target.reset();
-  setTimeout(()=>ok.style.display='none',6000);
+  try {
+    const res = await fetch(form.action, {method:'POST', body:data, headers:{Accept:'application/json'}});
+    if(res.ok){
+      ok.style.display='block';
+      form.reset();
+      setTimeout(()=>ok.style.display='none', 6000);
+    }
+  } catch(err){ alert('Error al enviar. Inténtalo de nuevo.'); }
 }
 </script>
 </body>
