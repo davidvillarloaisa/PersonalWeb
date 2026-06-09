@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>David Villar — Dev & Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080f;--bg2:#0a0d18;--card:#0e1120;--border:#1a1f35;--border2:#2a3050;
+  --text:#eef0f8;--muted:#7880a8;--dim:#3a4060;
+  --bl:#2563ff;--bl2:#5b8bff;--bl3:#99b8ff;
+  --wh:#ffffff;
+  --glow:rgba(37,99,255,0.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(37,99,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,255,0.025) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;z-index:0}
+
+#cvs{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.7}
+#cg{position:fixed;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,255,0.09) 0%,transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);will-change:transform}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:0 4rem;height:66px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s}
+nav.on{background:rgba(6,8,15,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--wh);letter-spacing:-0.02em;cursor:pointer}
+.logo b{color:var(--bl2)}
+.nlinks{display:flex;gap:2.5rem;list-style:none}
+.nlinks a{color:var(--muted);text-decoration:none;font-size:0.76rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;transition:color 0.2s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--bl2);transition:width 0.3s}
+.nlinks a:hover{color:var(--wh)}
+.nlinks a:hover::after{width:100%}
+.ncta{background:linear-gradient(135deg,var(--bl),var(--bl2));color:#fff;padding:0.5rem 1.3rem;border-radius:8px;text-decoration:none;font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;box-shadow:0 0 25px rgba(37,99,255,0.4);transition:all 0.3s}
+.ncta:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(37,99,255,0.65)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 3rem 5rem;position:relative;z-index:1;overflow:hidden}
+#hero::before{content:'DV';position:absolute;font-family:'Playfair Display',serif;font-size:32vw;font-weight:700;color:rgba(37,99,255,0.025);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;z-index:0;letter-spacing:-0.05em}
+
+.hbadge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(37,99,255,0.1);border:1px solid rgba(37,99,255,0.35);border-radius:100px;padding:0.4rem 1.1rem 0.4rem 0.7rem;font-size:0.7rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--bl3);margin-bottom:2rem;animation:fdn 0.8s ease both}
+.hbadge-dot{width:7px;height:7px;background:var(--bl2);border-radius:50%;box-shadow:0 0 10px var(--bl2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.65)}}
+
+h1.htitle{font-family:'Playfair Display',serif;font-size:clamp(4.5rem,12vw,10rem);font-weight:700;line-height:0.9;letter-spacing:-0.04em;color:var(--wh);position:relative;z-index:1;animation:fdup 0.8s 0.1s ease both}
+h1.htitle em{font-style:italic;color:transparent;-webkit-text-stroke:1.5px rgba(91,139,255,0.45)}
+
+.htags{display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap;margin-top:1.75rem;animation:fdup 0.8s 0.2s ease both;position:relative;z-index:1}
+.htag{display:inline-flex;align-items:center;gap:0.4rem;background:var(--card);border:1px solid var(--border2);border-radius:100px;padding:0.3rem 0.9rem;font-size:0.7rem;font-weight:600;color:var(--muted);transition:all 0.2s}
+.htag:hover{border-color:rgba(37,99,255,0.5);color:var(--bl3)}
+.htag.f{border-color:rgba(37,99,255,0.4);color:var(--bl3);background:rgba(37,99,255,0.08)}
+
+.hdesc{max-width:520px;margin:2rem auto 0;font-size:1.05rem;color:var(--muted);line-height:1.9;font-weight:300;animation:fdup 0.8s 0.3s ease both;position:relative;z-index:1}
+.hdesc strong{color:var(--wh);font-weight:500}
+
+.hbtns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;animation:fdup 0.8s 0.4s ease both;position:relative;z-index:1}
+.bfire{background:linear-gradient(135deg,var(--bl),var(--bl2));color:#fff;padding:1rem 2.25rem;border-radius:10px;text-decoration:none;font-size:0.82rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;transition:all 0.3s;box-shadow:0 0 35px rgba(37,99,255,0.35);display:inline-flex;align-items:center;gap:0.5rem}
+.bfire:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(37,99,255,0.65)}
+.bghost{border:1px solid var(--border2);color:var(--muted);padding:1rem 2.25rem;border-radius:10px;text-decoration:none;font-size:0.82rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;transition:all 0.3s;display:inline-flex;align-items:center;gap:0.5rem}
+.bghost:hover{border-color:var(--bl2);color:var(--bl2);transform:translateY(-3px)}
+
+.scrollhint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--dim);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;animation:fdup 0.8s 0.8s ease both;z-index:1}
+.sline{width:1px;height:50px;background:linear-gradient(to bottom,var(--bl2),transparent);animation:sl 2s ease-in-out infinite}
+@keyframes sl{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* MARQUEE */
+.mqwrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.9rem 0;background:var(--bg2);position:relative;z-index:1}
+.mqtrack{display:flex;gap:2.5rem;animation:mq 28s linear infinite;white-space:nowrap;width:max-content}
+.mqi{font-size:0.68rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:0.6rem}
+.mqi.h{color:var(--bl2)}
+.mqi::after{content:'◆';font-size:0.4rem;color:var(--border2)}
+.mqi.h::after{color:rgba(37,99,255,0.5)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{max-width:1120px;margin:0 auto;padding:8rem 4rem;position:relative;z-index:1}
+.stag{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.66rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--bl2);margin-bottom:1.1rem}
+.stag::before{content:'';width:24px;height:1.5px;background:linear-gradient(90deg,var(--bl2),transparent)}
+h2.stitle{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,4.5rem);font-weight:700;line-height:0.95;letter-spacing:-0.04em;color:var(--wh);margin-bottom:1.1rem}
+h2.stitle em{font-style:italic;color:var(--bl2)}
+.ssub{color:var(--muted);font-size:0.92rem;max-width:480px;line-height:1.9;margin-bottom:4rem;font-weight:300}
+
+/* SERVICES */
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.srv-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.25rem;position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(.16,1,.3,1)}
+.srv-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,var(--sglow,rgba(37,99,255,0.06)),transparent 60%);opacity:0;transition:opacity 0.4s}
+.srv-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sc,var(--bl2)),transparent);transform:scaleX(0);transform-origin:center;transition:transform 0.5s ease}
+.srv-card:hover{border-color:rgba(37,99,255,0.25);transform:translateY(-8px);box-shadow:0 30px 70px rgba(0,0,0,0.5)}
+.srv-card:hover::before{opacity:1}
+.srv-card:hover::after{transform:scaleX(1)}
+.srv-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.5rem;border:1px solid var(--border2);background:rgba(37,99,255,0.06)}
+.srv-name{font-size:1.05rem;font-weight:700;color:var(--wh);margin-bottom:0.5rem;letter-spacing:-0.01em}
+.srv-desc{font-size:0.8rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem}
+.srv-items{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.75rem}
+.srv-item{display:flex;align-items:center;gap:0.5rem;font-size:0.76rem;color:var(--muted)}
+.srv-item::before{content:'✓';color:var(--bl2);font-weight:800;font-size:0.7rem;flex-shrink:0}
+.srv-btn{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(37,99,255,0.1);border:1px solid rgba(37,99,255,0.3);color:var(--bl3);padding:0.55rem 1.1rem;border-radius:8px;text-decoration:none;font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;transition:all 0.25s;cursor:pointer}
+.srv-btn:hover{background:var(--bl);color:#fff;box-shadow:0 0 20px rgba(37,99,255,0.4)}
+.srv-badge{position:absolute;top:1.25rem;right:1.25rem;font-size:0.6rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:100px;background:rgba(37,99,255,0.15);color:var(--bl3);border:1px solid rgba(37,99,255,0.3)}
+
+/* PASSIONS */
+.pass-grid{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:1.5rem;min-height:560px}
+.pc{border-radius:16px;overflow:hidden;border:1px solid var(--border);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;cursor:default;transition:transform 0.4s cubic-bezier(.16,1,.3,1),box-shadow 0.4s}
+.pc:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 30px 80px rgba(0,0,0,0.6)}
+.pc-bg{position:absolute;inset:0;z-index:0;transition:transform 0.5s ease}
+.pc:hover .pc-bg{transform:scale(1.06)}
+.pc-ov{position:absolute;inset:0;z-index:1}
+.pc-cont{position:relative;z-index:2}
+.pc-ico{font-size:2rem;display:block;margin-bottom:0.75rem}
+.pc-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#fff;line-height:1.1;margin-bottom:0.35rem;text-shadow:0 2px 12px rgba(0,0,0,0.7)}
+.pc-desc{font-size:0.78rem;color:rgba(255,255,255,0.65);line-height:1.65}
+
+.pc.web{grid-column:1/2;grid-row:1/3}
+.pc.web .pc-bg{background:linear-gradient(135deg,#050d2e,#0d1f5c,#1a3a9e)}
+.pc.web .pc-ov{background:linear-gradient(to top,rgba(13,31,92,0.9),rgba(5,13,46,0.2) 60%)}
+
+.pc.print{grid-column:2/3;grid-row:1/2}
+.pc.print .pc-bg{background:linear-gradient(135deg,#001829,#004369,#0099cc)}
+.pc.print .pc-ov{background:linear-gradient(to top,rgba(0,67,105,0.9),rgba(0,24,41,0.25) 65%)}
+
+.pc.it{grid-column:2/3;grid-row:2/3}
+.pc.it .pc-bg{background:linear-gradient(135deg,#021a0d,#064e2a,#10b981)}
+.pc.it .pc-ov{background:linear-gradient(to top,rgba(6,78,42,0.9),rgba(2,26,13,0.25) 65%)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-text p{color:var(--muted);font-size:0.93rem;line-height:1.9;margin-bottom:1.1rem;font-weight:300}
+.about-text strong{color:var(--wh);font-weight:500}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:1.5rem}
+.stc{background:var(--card);padding:1.6rem;display:flex;flex-direction:column;gap:0.3rem;transition:background 0.2s}
+.stc:hover{background:#121525}
+.stn{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;line-height:1;color:var(--wh)}
+.stn b{color:var(--bl2);font-family:'Playfair Display',serif;font-size:1.5rem}
+.stl{font-size:0.67rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--dim)}
+.pill-row{display:flex;flex-wrap:wrap;gap:0.5rem}
+.pill{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:0.45rem 0.9rem;font-size:0.73rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:0.35rem;transition:all 0.2s}
+.pill:hover{border-color:var(--bl2);color:var(--bl3)}
+
+/* SKILLS */
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.skc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.85rem;position:relative;overflow:hidden;transition:all 0.35s}
+.skc:hover{border-color:var(--border2);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.sk-bar{position:absolute;top:0;left:0;right:0;height:2px;background:var(--skc,var(--bl2));transform:scaleX(0);transform-origin:left;transition:transform 0.45s ease}
+.skc:hover .sk-bar{transform:scaleX(1)}
+.sk-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.sk-ico{font-size:1.6rem}
+.skbadge{font-size:0.6rem;font-weight:800;letter-spacing:0.07em;padding:0.2rem 0.6rem;border-radius:4px;text-transform:uppercase}
+.skbadge.main{background:rgba(37,99,255,0.12);color:var(--bl3);border:1px solid rgba(37,99,255,0.3)}
+.skbadge.sec{background:rgba(255,255,255,0.04);color:var(--dim);border:1px solid var(--border)}
+.sk-name{font-size:0.95rem;font-weight:700;color:var(--wh);margin-bottom:0.35rem}
+.sk-desc{font-size:0.77rem;color:var(--dim);line-height:1.65;margin-bottom:1.1rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:0.3rem}
+.skt{font-size:0.62rem;font-weight:700;letter-spacing:0.04em;padding:0.2rem 0.55rem;border-radius:4px;background:rgba(255,255,255,0.04);color:var(--muted);border:1px solid var(--border)}
+
+/* PROJECTS */
+.pj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.pjc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.85rem;display:flex;flex-direction:column;transition:all 0.35s;cursor:pointer;position:relative;overflow:hidden}
+.pjc::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(37,99,255,0.07),transparent 55%);opacity:0;transition:opacity 0.35s}
+.pjc:hover{border-color:rgba(37,99,255,0.35);transform:translateY(-8px);box-shadow:0 25px 60px rgba(0,0,0,0.5)}
+.pjc:hover::before{opacity:1}
+.pjh{display:flex;justify-content:space-between;align-items:start;margin-bottom:1.25rem}
+.pjnum{font-size:0.63rem;font-weight:800;letter-spacing:0.12em;color:var(--dim)}
+.pjarr{color:var(--dim);font-size:1.1rem;transition:all 0.25s}
+.pjc:hover .pjarr{color:var(--bl2);transform:translate(4px,-4px)}
+.pjname{font-size:1rem;font-weight:700;color:var(--wh);margin-bottom:0.4rem}
+.pjdesc{font-size:0.78rem;color:var(--dim);line-height:1.7;flex:1;margin-bottom:1.25rem}
+.pjfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:1rem;margin-top:auto}
+.pjtech{font-size:0.62rem;font-weight:800;letter-spacing:0.07em;color:var(--bl2);text-transform:uppercase}
+.pjst{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.6rem;color:var(--dim);font-weight:700;letter-spacing:0.07em;text-transform:uppercase}
+.pjst::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--dc,var(--dim))}
+.pjlnk{position:absolute;inset:0;z-index:10;opacity:0}
+
+/* PROCESS */
+.process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;position:relative}
+.process-row::before{content:'';position:absolute;top:2.25rem;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border2),var(--bl),var(--border2),transparent);z-index:0}
+.proc-step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;position:relative;z-index:1;transition:all 0.35s}
+.proc-step:hover{border-color:rgba(37,99,255,0.35);transform:translateY(-5px)}
+.proc-num{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--bl),var(--bl2));display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:#fff;margin-bottom:1.25rem;box-shadow:0 0 20px rgba(37,99,255,0.35)}
+.proc-name{font-size:0.9rem;font-weight:700;color:var(--wh);margin-bottom:0.4rem}
+.proc-desc{font-size:0.77rem;color:var(--dim);line-height:1.65}
+
+/* QUOTE */
+.qwrap{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:7rem 4rem;text-align:center;position:relative;z-index:1;overflow:hidden}
+.qwrap::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:350px;background:radial-gradient(ellipse,rgba(37,99,255,0.07),transparent 70%);pointer-events:none}
+blockquote{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.5vw,2.8rem);font-style:italic;color:var(--wh);line-height:1.4;letter-spacing:-0.02em;max-width:800px;margin:0 auto 1.5rem;position:relative;z-index:1}
+blockquote span{color:var(--bl2)}
+.qby{font-size:0.68rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);position:relative;z-index:1}
+
+/* CONTACT */
+.cnt-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.cnt-h{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;color:var(--wh);line-height:1;letter-spacing:-0.03em;margin-bottom:1rem}
+.cnt-p{color:var(--muted);font-size:0.9rem;line-height:1.9;margin-bottom:2rem;font-weight:300}
+.clinks{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem}
+.clnk{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none;transition:all 0.25s}
+.clnk:hover{border-color:rgba(37,99,255,0.4);transform:translateX(5px)}
+.clnk-ico{width:40px;height:40px;border-radius:9px;background:rgba(37,99,255,0.1);border:1px solid rgba(37,99,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.clnk-l{font-size:0.63rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim)}
+.clnk-v{font-size:0.88rem;font-weight:600;color:var(--wh)}
+.clnk-a{margin-left:auto;color:var(--dim);transition:all 0.2s}
+.clnk:hover .clnk-a{color:var(--bl2);transform:translateX(3px)}
+.form{display:flex;flex-direction:column;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:0.4rem}
+.fl{font-size:0.63rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim)}
+.fi,.ft,.fsel{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:0.8rem 1.05rem;font-family:'Inter',sans-serif;font-size:0.87rem;color:var(--wh);outline:none;transition:all 0.25s;width:100%}
+.fi::placeholder,.ft::placeholder{color:var(--dim)}
+.fi:focus,.ft:focus,.fsel:focus{border-color:rgba(37,99,255,0.55);box-shadow:0 0 0 3px rgba(37,99,255,0.1)}
+.fsel{appearance:none;cursor:pointer;color:var(--muted)}
+.fsel option{background:var(--bg);color:var(--wh)}
+.ft{resize:vertical;min-height:130px;line-height:1.65}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fbtn{background:linear-gradient(135deg,var(--bl),var(--bl2));color:#fff;border:none;padding:0.9rem 2.25rem;border-radius:10px;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;box-shadow:0 0 25px rgba(37,99,255,0.3);display:inline-flex;align-items:center;gap:0.5rem;align-self:flex-start}
+.fbtn:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(37,99,255,0.6)}
+.fok{display:none;color:#4ade80;font-size:0.8rem;font-weight:700;margin-top:0.25rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.flogo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--wh)}
+.flogo b{color:var(--bl2)}
+.fmid{text-align:center;font-size:0.72rem;color:var(--dim);line-height:1.7}
+.fsoc{display:flex;gap:0.75rem}
+.fsl{color:var(--dim);text-decoration:none;font-size:0.66rem;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;border:1px solid var(--border);padding:0.35rem 0.8rem;border-radius:6px;transition:all 0.2s}
+.fsl:hover{color:var(--bl2);border-color:rgba(37,99,255,0.4)}
+
+/* UTILS */
+.hr{border:none;border-top:1px solid var(--border)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s cubic-bezier(.16,1,.3,1),transform 0.7s cubic-bezier(.16,1,.3,1)}
+.reveal.vis{opacity:1;transform:none}
+@keyframes fdup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fdn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  nav{padding:0 1.5rem} .nlinks{display:none}
+  #hero,.sec,.qwrap,footer{padding-left:1.5rem;padding-right:1.5rem}
+  h1.htitle{font-size:clamp(3.8rem,16vw,6rem)}
+  .srv-grid,.sk-grid,.pj-grid,.process-row{grid-template-columns:1fr}
+  .pass-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .pc.web,.pc.print,.pc.it{grid-column:auto;grid-row:auto;min-height:220px}
+  .about-grid,.cnt-layout{grid-template-columns:1fr;gap:3rem}
+  .stat-grid,.frow{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column;gap:1.25rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cvs"></canvas>
+<div id="cg"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo" onclick="scrollTo({top:0,behavior:'smooth'})">DV<b>.</b></div>
+  <ul class="nlinks">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="ncta">Contratar →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbadge"><span class="hbadge-dot"></span>Disponible para proyectos</div>
+  <h1 class="htitle">David<br><em>Villar</em></h1>
+  <div class="htags">
+    <span class="htag f">💻 Dev Web</span>
+    <span class="htag f">📱 DAM</span>
+    <span class="htag">🖨️ Impresión 3D</span>
+    <span class="htag">🖥️ SMR Titulado</span>
+    <span class="htag">🌐 Redes & Sistemas</span>
+  </div>
+  <p class="hdesc">Técnico titulado en SMR · Próximamente <strong>DAM</strong>. Construyo webs, apps y piezas físicas con <strong>Ender 3 Pro</strong>. Si lo puedes imaginar, lo puedo hacer.</p>
+  <div class="hbtns">
+    <a href="#servicios" class="bfire">Ver servicios →</a>
+    <a href="#contacto" class="bghost">Contactar</a>
+  </div>
+  <div class="scrollhint"><div class="sline"></div><span>Scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mqwrap"><div class="mqtrack" id="mq"></div></div>
+
+<!-- SERVICIOS -->
+<div class="sec" id="servicios">
+  <div class="stag reveal">Servicios</div>
+  <h2 class="stitle reveal">¿Qué puedo<br><em>hacer por ti?</em></h2>
+  <p class="ssub reveal">Desde tu primera web hasta piezas físicas impresas en 3D. Sin intermediarios, trato directo.</p>
+  <div class="srv-grid">
+
+    <div class="srv-card reveal" style="--sc:#5b8bff;--sglow:rgba(91,139,255,0.08)">
+      <div class="srv-badge">Popular</div>
+      <div class="srv-icon">🌐</div>
+      <div class="srv-name">Landing Page / Web</div>
+      <div class="srv-desc">Páginas web modernas, rápidas y optimizadas para presentar tu negocio o proyecto con impacto.</div>
+      <div class="srv-items">
+        <div class="srv-item">Diseño responsive móvil y escritorio</div>
+        <div class="srv-item">Animaciones y efectos visuales</div>
+        <div class="srv-item">Formulario de contacto funcional</div>
+        <div class="srv-item">SEO básico y velocidad optimizada</div>
+        <div class="srv-item">Entrega en 5–10 días</div>
+      </div>
+      <button class="srv-btn" onclick="preselectService('landing')">Solicitar →</button>
+    </div>
+
+    <div class="srv-card reveal" style="--sc:#38bdf8;--sglow:rgba(56,189,248,0.07)">
+      <div class="srv-icon">🖨️</div>
+      <div class="srv-name">Impresión 3D</div>
+      <div class="srv-desc">Piezas funcionales y personalizadas con mi Ender 3 Pro. Prototipos, recambios y objetos únicos.</div>
+      <div class="srv-items">
+        <div class="srv-item">Ender 3 Pro — alta precisión</div>
+        <div class="srv-item">Materiales: PLA, PETG, TPU</div>
+        <div class="srv-item">Acabado y post-procesado incluido</div>
+        <div class="srv-item">Envío a toda España</div>
+        <div class="srv-item">Presupuesto sin compromiso</div>
+      </div>
+      <button class="srv-btn" onclick="preselectService('3d')">Solicitar →</button>
+    </div>
+
+    <div class="srv-card reveal" style="--sc:#34d399;--sglow:rgba(52,211,153,0.07)">
+      <div class="srv-icon">🖥️</div>
+      <div class="srv-name">Soporte IT & Redes</div>
+      <div class="srv-desc">Técnico titulado en SMR. Instalación, configuración y mantenimiento de sistemas y redes.</div>
+      <div class="srv-items">
+        <div class="srv-item">Configuración de redes LAN/WLAN</div>
+        <div class="srv-item">Instalación y mantenimiento de sistemas</div>
+        <div class="srv-item">Montaje y reparación de equipos</div>
+        <div class="srv-item">Diagnóstico y resolución de incidencias</div>
+      </div>
+      <button class="srv-btn" onclick="preselectService('it')">Solicitar →</button>
+    </div>
+
+    <div class="srv-card reveal" style="--sc:#a78bfa;--sglow:rgba(167,139,250,0.07)">
+      <div class="srv-icon">⚙️</div>
+      <div class="srv-name">Mantenimiento Web</div>
+      <div class="srv-desc">Actualizaciones, correcciones y mejoras continuas para que tu web esté siempre en perfecto estado.</div>
+      <div class="srv-items">
+        <div class="srv-item">Actualizaciones de contenido</div>
+        <div class="srv-item">Corrección de errores y bugs</div>
+        <div class="srv-item">Optimización de rendimiento</div>
+        <div class="srv-item">Copias de seguridad periódicas</div>
+      </div>
+      <button class="srv-btn" onclick="preselectService('mant')">Solicitar →</button>
+    </div>
+
+    <div class="srv-card reveal" style="--sc:#fb923c;--sglow:rgba(251,146,60,0.07)">
+      <div class="srv-icon">🔒</div>
+      <div class="srv-name">Administración de Sistemas</div>
+      <div class="srv-desc">Gestión y configuración de servidores, virtualización y entornos de red empresariales.</div>
+      <div class="srv-items">
+        <div class="srv-item">Configuración de servidores Linux/Windows</div>
+        <div class="srv-item">Virtualización con VirtualBox/VMware</div>
+        <div class="srv-item">Gestión de usuarios y permisos</div>
+        <div class="srv-item">Copias de seguridad y recuperación</div>
+      </div>
+      <button class="srv-btn" onclick="preselectService('sysadmin')">Solicitar →</button>
+    </div>
+
+    <div class="srv-card reveal" style="--sc:#e4ff47;--sglow:rgba(228,255,71,0.05)">
+      <div class="srv-icon">📦</div>
+      <div class="srv-name">Pack Completo</div>
+      <div class="srv-desc">Web + soporte técnico + mantenimiento. Todo lo que necesita un negocio para tener presencia digital real.</div>
+      <div class="srv-items">
+        <div class="srv-item">Landing page o web completa</div>
+        <div class="srv-item">Soporte IT inicial incluido</div>
+        <div class="srv-item">Mantenimiento 1 mes incluido</div>
+        <div class="srv-item">Precio cerrado sin sorpresas</div>
+        <div class="srv-item">Trato directo en todo momento</div>
+      </div>
+      <button class="srv-btn" onclick="preselectService('pack')">Solicitar →</button>
+    </div>
+
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- PASIONES -->
+<div class="sec" id="pasiones">
+  <div class="stag reveal">Lo que me define</div>
+  <h2 class="stitle reveal">Código, capas<br><em>y conexiones</em></h2>
+  <div class="pass-grid reveal">
+
+    <div class="pc web">
+      <div class="pc-bg">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.2" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <text x="20" y="55" fill="#5b8bff" font-family="monospace" font-size="14">&lt;div class="hero"&gt;</text>
+          <text x="40" y="82" fill="#818cf8" font-family="monospace" font-size="13">&lt;h1&gt;Build.&lt;/h1&gt;</text>
+          <text x="40" y="108" fill="#60a5fa" font-family="monospace" font-size="13">display: grid;</text>
+          <text x="40" y="134" fill="#34d399" font-family="monospace" font-size="13">const App = () =&gt; {'{'}</text>
+          <text x="60" y="160" fill="#f472b6" font-family="monospace" font-size="13">  return &lt;Landing /&gt;;</text>
+          <text x="40" y="186" fill="#34d399" font-family="monospace" font-size="13">{'}'};</text>
+          <text x="20" y="212" fill="#5b8bff" font-family="monospace" font-size="14">&lt;/div&gt;</text>
+          <text x="20" y="280" fill="#3b82f6" font-family="monospace" font-size="12">animation: fadeUp 0.6s ease;</text>
+          <text x="20" y="306" fill="#60a5fa" font-family="monospace" font-size="12">border-radius: 16px;</text>
+          <text x="20" y="332" fill="#818cf8" font-family="monospace" font-size="12">gap: 1.5rem;</text>
+        </svg>
+      </div>
+      <div class="pc-ov"></div>
+      <div class="pc-cont"><span class="pc-ico">💻</span><div class="pc-name">Desarrollo Web & DAM</div><div class="pc-desc">Interfaces que funcionan y se ven increíbles. Titulado SMR, próximamente DAM.</div></div>
+    </div>
+
+    <div class="pc print">
+      <div class="pc-bg">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.3" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(150,30)">
+            <ellipse cx="0" cy="0" rx="80" ry="25" fill="none" stroke="#0099cc" stroke-width="1.5"/>
+            <ellipse cx="0" cy="16" rx="80" ry="25" fill="none" stroke="#0077b6" stroke-width="1.5"/>
+            <ellipse cx="0" cy="32" rx="80" ry="25" fill="none" stroke="#00b4d8" stroke-width="1"/>
+            <ellipse cx="0" cy="48" rx="80" ry="25" fill="none" stroke="#00b4d8" stroke-width="1"/>
+            <ellipse cx="0" cy="64" rx="80" ry="25" fill="none" stroke="#48cae4" stroke-width="1"/>
+            <ellipse cx="0" cy="80" rx="80" ry="25" fill="none" stroke="#48cae4" stroke-width="1"/>
+            <ellipse cx="0" cy="96" rx="80" ry="25" fill="none" stroke="#90e0ef" stroke-width="0.75"/>
+            <line x1="-80" y1="0" x2="-80" y2="96" stroke="#0099cc" stroke-width="1"/>
+            <line x1="80" y1="0" x2="80" y2="96" stroke="#0099cc" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="pc-ov"></div>
+      <div class="pc-cont"><span class="pc-ico">🖨️</span><div class="pc-name">Impresión 3D</div><div class="pc-desc">Ender 3 Pro · PLA, PETG, TPU</div></div>
+    </div>
+
+    <div class="pc it">
+      <div class="pc-bg">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.2" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="30" width="80" height="55" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <rect x="110" y="50" width="70" height="40" rx="5" fill="none" stroke="#10b981" stroke-width="1"/>
+          <rect x="200" y="30" width="80" height="55" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <line x1="100" y1="57" x2="110" y2="70" stroke="#34d399" stroke-width="1"/>
+          <line x1="180" y1="70" x2="200" y2="57" stroke="#34d399" stroke-width="1"/>
+          <rect x="130" y="120" width="50" height="35" rx="4" fill="none" stroke="#10b981" stroke-width="1"/>
+          <line x1="155" y1="90" x2="155" y2="120" stroke="#34d399" stroke-width="1"/>
+          <text x="20" y="195" fill="#10b981" font-family="monospace" font-size="10" opacity=".7">192.168.1.0/24</text>
+          <text x="20" y="213" fill="#34d399" font-family="monospace" font-size="10" opacity=".6">TCP/IP · DNS · DHCP</text>
+        </svg>
+      </div>
+      <div class="pc-ov"></div>
+      <div class="pc-cont"><span class="pc-ico">🖥️</span><div class="pc-name">Redes & Sistemas</div><div class="pc-desc">Titulado SMR · Linux · Windows Server</div></div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- SOBRE MÍ -->
+<div class="sec" id="sobre">
+  <div class="stag reveal">Sobre mí</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="stitle reveal">Titulado SMR,<br><em>futuro DAM</em></h2>
+      <div class="about-text reveal">
+        <p>Soy <strong>David Villar Loaisa</strong>, técnico titulado en Sistemas Microinformáticos y Redes con pasión por el desarrollo web y las nuevas tecnologías. Lo que empezó como curiosidad por las redes y los sistemas se convirtió en una obsesión por <strong>construir cosas</strong>.</p>
+        <p>Próximamente inicio <strong>Desarrollo de Aplicaciones Multiplataforma (DAM)</strong>, el siguiente paso para llevar mis habilidades de programación al nivel profesional y desarrollar aplicaciones reales.</p>
+        <p>Fuera del ordenador, la <strong>impresión 3D</strong> con mi Ender 3 Pro me permite llevar ideas del mundo digital al físico — capa a capa.</p>
+      </div>
+      <div class="pill-row reveal" style="margin-top:1.5rem">
+        <span class="pill">💻 Dev Web</span>
+        <span class="pill">📱 DAM</span>
+        <span class="pill">🖨️ Ender 3 Pro</span>
+        <span class="pill">🖥️ SMR Titulado</span>
+        <span class="pill">🐧 Linux</span>
+        <span class="pill">🌐 Redes</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="stat-grid">
+        <div class="stc"><div class="stn">Ti<b>✓</b></div><div class="stl">Titulado SMR</div></div>
+        <div class="stc"><div class="stn">DA<b>M</b></div><div class="stl">Próximo grado</div></div>
+        <div class="stc"><div class="stn">5<b>+</b></div><div class="stl">Tecnologías</div></div>
+        <div class="stc"><div class="stn">∞</div><div class="stl">Ganas de aprender</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- SKILLS -->
+<div class="sec" id="skills">
+  <div class="stag reveal">Stack técnico</div>
+  <h2 class="stitle reveal">Herramientas<br><em>& tecnologías</em></h2>
+  <div class="sk-grid">
+    <div class="skc reveal" style="--skc:#5b8bff"><div class="sk-bar"></div><div class="sk-top"><span class="sk-ico">🌐</span><span class="skbadge main">Principal</span></div><div class="sk-name">Frontend Web</div><div class="sk-desc">Interfaces modernas, animadas y completamente responsivas desde cero.</div><div class="sk-tags"><span class="skt">HTML5</span><span class="skt">CSS3</span><span class="skt">JavaScript</span><span class="skt">Responsive</span></div></div>
+    <div class="skc reveal" style="--skc:#a78bfa"><div class="sk-bar"></div><div class="sk-top"><span class="sk-ico">📱</span><span class="skbadge main">Estudiando DAM</span></div><div class="sk-name">Desarrollo de Apps</div><div class="sk-desc">Aplicaciones multiplataforma. Próximamente DAM para llevar esto al nivel profesional.</div><div class="sk-tags"><span class="skt">JavaScript</span><span class="skt">React</span><span class="skt">Node.js</span><span class="skt">APIs</span></div></div>
+    <div class="skc reveal" style="--skc:#38bdf8"><div class="sk-bar"></div><div class="sk-top"><span class="sk-ico">🖨️</span><span class="skbadge sec">Servicio activo</span></div><div class="sk-name">Impresión 3D</div><div class="sk-desc">Ender 3 Pro. Piezas funcionales, prototipos y objetos personalizados en PLA, PETG y TPU.</div><div class="sk-tags"><span class="skt">FDM</span><span class="skt">Ender 3 Pro</span><span class="skt">PLA/PETG/TPU</span><span class="skt">Cura</span></div></div>
+    <div class="skc reveal" style="--skc:#34d399"><div class="sk-bar"></div><div class="sk-top"><span class="sk-ico">🖥️</span><span class="skbadge main">Titulado SMR</span></div><div class="sk-name">Sistemas & Redes</div><div class="sk-desc">Formación reglada completada. Configuración, administración y diagnóstico de sistemas y redes.</div><div class="sk-tags"><span class="skt">Linux</span><span class="skt">Windows Server</span><span class="skt">TCP/IP</span><span class="skt">Routing</span></div></div>
+    <div class="skc reveal" style="--skc:#fb923c"><div class="sk-bar"></div><div class="sk-top"><span class="sk-ico">🔒</span><span class="skbadge sec">Formación SMR</span></div><div class="sk-name">Seguridad & Servidores</div><div class="sk-desc">Administración de servidores, virtualización y gestión de usuarios en entornos de red.</div><div class="sk-tags"><span class="skt">VirtualBox</span><span class="skt">VMware</span><span class="skt">Firewall</span><span class="skt">SSH</span></div></div>
+    <div class="skc reveal" style="--skc:#e4ff47"><div class="sk-bar"></div><div class="sk-top"><span class="sk-ico">🛠️</span><span class="skbadge sec">Diario</span></div><div class="sk-name">Herramientas & Entorno</div><div class="sk-desc">El ecosistema de un desarrollador moderno para trabajar de forma eficiente.</div><div class="sk-tags"><span class="skt">Git</span><span class="skt">GitHub</span><span class="skt">VS Code</span><span class="skt">Terminal</span></div></div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- PROYECTOS -->
+<div class="sec" id="proyectos">
+  <div class="stag reveal">Proyectos</div>
+  <h2 class="stitle reveal">Lo que he<br><em>construido</em></h2>
+  <p class="ssub reveal">Trabajo real, proyectos propios y experimentos. Cada uno es un paso más.</p>
+  <div class="pj-grid">
+
+    <div class="pjc reveal" onclick="window.open('https://www.acopinb.es','_blank')">
+      <div class="pjh"><span class="pjnum">01</span><span class="pjarr">↗</span></div>
+      <div class="pjname">ACOPINB — Web Asociación</div>
+      <div class="pjdesc">Web oficial de ACOPINB, asociación de Córdoba. Proyecto real de cliente desarrollado con Odoo. Gestión de contenidos, donaciones y comunidad.</div>
+      <div class="pjfoot"><span class="pjtech">Odoo · Web · CMS</span><span class="pjst" style="--dc:#4ade80">En producción</span></div>
+    </div>
+
+    <div class="pjc reveal">
+      <div class="pjh"><span class="pjnum">02</span><span class="pjarr">↗</span></div>
+      <div class="pjname">Portfolio Personal</div>
+      <div class="pjdesc">Esta misma web. Landing page profesional con partículas, animaciones de scroll, cursor glow y sección de servicios. Codificada desde cero.</div>
+      <div class="pjfoot"><span class="pjtech">HTML · CSS · JS</span><span class="pjst" style="--dc:#4ade80">En vivo</span></div>
+    </div>
+
+    <div class="pjc reveal">
+      <div class="pjh"><span class="pjnum">03</span><span class="pjarr">↗</span></div>
+      <div class="pjname">Piezas 3D Personalizadas</div>
+      <div class="pjdesc">Impresión de piezas funcionales con Ender 3 Pro — soportes, organizadores de escritorio, prototipos y recambios para clientes.</div>
+      <div class="pjfoot"><span class="pjtech">FDM · PLA · Cura</span><span class="pjst" style="--dc:#fb923c">Ongoing</span></div>
+    </div>
+
+    <div class="pjc reveal" style="border-style:dashed;align-items:center;justify-content:center;text-align:center;cursor:default">
+      <div style="font-size:2.5rem;opacity:.15;margin-bottom:.75rem">+</div>
+      <div style="font-size:.82rem;color:var(--dim);font-weight:600">Más proyectos en camino</div>
+      <div style="font-size:.74rem;color:var(--dim);margin-top:.35rem">Siempre construyendo algo nuevo</div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- PROCESO -->
+<div class="sec" id="proceso">
+  <div class="stag reveal">Proceso de trabajo</div>
+  <h2 class="stitle reveal">Cómo<br><em>trabajamos</em></h2>
+  <p class="ssub reveal">Simple, transparente y sin sorpresas en cada proyecto.</p>
+  <div class="process-row">
+    <div class="proc-step reveal"><div class="proc-num">01</div><div class="proc-name">Consulta gratis</div><div class="proc-desc">Hablamos de tu idea, objetivos y presupuesto. Sin compromiso ni coste.</div></div>
+    <div class="proc-step reveal"><div class="proc-num">02</div><div class="proc-name">Propuesta</div><div class="proc-desc">Recibes un presupuesto claro, detallado y con plazo de entrega definido.</div></div>
+    <div class="proc-step reveal"><div class="proc-num">03</div><div class="proc-name">Desarrollo</div><div class="proc-desc">Trabajo con actualizaciones periódicas para que decidas en cada paso.</div></div>
+    <div class="proc-step reveal"><div class="proc-num">04</div><div class="proc-name">Entrega</div><div class="proc-desc">Proyecto final entregado + soporte post-entrega siempre disponible.</div></div>
+  </div>
+</div>
+
+<hr class="hr"/>
+
+<!-- QUOTE -->
+<div class="qwrap">
+  <div class="reveal">
+    <blockquote>"Si lo puedes <span>imaginar</span>, lo puedo programar.<br>Si lo puedes <span>diseñar</span>, lo puedo imprimir."</blockquote>
+    <div class="qby">David Villar Loaisa — Dev · Maker · Titulado SMR · Futuro DAM</div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="sec" id="contacto">
+  <div class="cnt-layout">
+    <div class="reveal">
+      <div class="stag">Contacto</div>
+      <div class="cnt-h">Cuéntame<br>tu proyecto</div>
+      <p class="cnt-p">¿Necesitas una web, una pieza impresa o soporte IT? Escríbeme — respondo en menos de 24h y la consulta inicial es siempre gratuita.</p>
+      <div class="clinks">
+        <a href="mailto:davidvillarloaisa@gmail.com" class="clnk">
+          <div class="clnk-ico">✉️</div>
+          <div><div class="clnk-l">Email</div><div class="clnk-v">davidvillarloaisa@gmail.com</div></div>
+          <span class="clnk-a">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/david-villar-loaisa-1a82a1409/" target="_blank" class="clnk">
+          <div class="clnk-ico">💼</div>
+          <div><div class="clnk-l">LinkedIn</div><div class="clnk-v">David Villar Loaisa</div></div>
+          <span class="clnk-a">→</span>
+        </a>
+        <a href="https://www.acopinb.es" target="_blank" class="clnk">
+          <div class="clnk-ico">🌐</div>
+          <div><div class="clnk-l">Trabajo — ACOPINB</div><div class="clnk-v">www.acopinb.es</div></div>
+          <span class="clnk-a">→</span>
+        </a>
+      </div>
+    </div>
+    <form class="form reveal" id="cform" onsubmit="sendForm(event)">
+      <div class="frow">
+        <div class="fg"><label class="fl">Nombre</label><input class="fi" type="text" placeholder="Tu nombre" required/></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="tu@email.com" required/></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Servicio</label>
+        <select class="fsel" id="fserv">
+          <option value="">— Selecciona un servicio —</option>
+          <option value="landing">Landing Page / Web</option>
+          <option value="3d">Impresión 3D</option>
+          <option value="it">Soporte IT & Redes</option>
+          <option value="mant">Mantenimiento Web</option>
+          <option value="sysadmin">Administración de Sistemas</option>
+          <option value="pack">Pack Completo</option>
+          <option value="otro">Otro / No sé todavía</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Asunto</label><input class="fi" type="text" placeholder="Título breve de tu proyecto"/></div>
+      <div class="fg"><label class="fl">Mensaje</label><textarea class="ft" placeholder="Cuéntame tu idea, qué necesitas y cualquier detalle relevante..." required></textarea></div>
+      <button type="submit" class="fbtn">Enviar mensaje →</button>
+      <div class="fok" id="fok">✅ Mensaje recibido — te respondo en menos de 24h.</div>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">DV<b>.</b></div>
+  <div class="fmid">© 2025 David Villar Loaisa · Titulado SMR · Futuro DAM<br>Desarrollo Web · Impresión 3D · Soporte IT · Córdoba, España</div>
+  <div class="fsoc">
+    <a href="https://www.linkedin.com/in/david-villar-loaisa-1a82a1409/" target="_blank" class="fsl">LinkedIn</a>
+    <a href="mailto:davidvillarloaisa@gmail.com" class="fsl">Email</a>
+  </div>
+</footer>
+
+<script>
+// PARTICLES
+const cvs = document.getElementById('cvs');
+const ctx = cvs.getContext('2d');
+let W, H, pts = [];
+function resize(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight }
+resize(); window.addEventListener('resize', resize);
+for(let i=0;i<55;i++) pts.push({
+  x:Math.random()*3000, y:Math.random()*2000,
+  vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22,
+  r:Math.random()*1.3+.4, o:Math.random()*.45+.1
+});
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(59,130,246,${p.o})`; ctx.fill();
+  });
+  pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{
+    const d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<130){
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle=`rgba(37,99,255,${.1*(1-d/130)})`; ctx.lineWidth=.5; ctx.stroke();
+    }
+  }));
+  requestAnimationFrame(tick);
+}
+tick();
+
+// CURSOR GLOW
+const cg = document.getElementById('cg');
+document.addEventListener('mousemove', e=>{ cg.style.left=e.clientX+'px'; cg.style.top=e.clientY+'px'; });
+
+// NAV
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('on', scrollY>40));
+
+// MARQUEE
+const mqData = [
+  {t:'Dev Web',h:1},{t:'JavaScript',h:1},{t:'React',h:1},
+  {t:'HTML5'},{t:'CSS3'},{t:'Impresión 3D'},{t:'Ender 3 Pro'},
+  {t:'Linux',h:1},{t:'Redes TCP/IP'},{t:'Windows Server'},
+  {t:'Git & GitHub'},{t:'SMR Titulado',h:1},{t:'DAM — Próximo',h:1},
+  {t:'Node.js'},{t:'Virtualización'},{t:'Córdoba, España'}
+];
+const mq = document.getElementById('mq');
+const r = ()=>mqData.map(i=>`<span class="mqi${i.h?' h':''}">${i.t}</span>`).join('');
+mq.innerHTML = r()+r();
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('vis'),i*80); obs.unobserve(e.target); }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// PRESELECT SERVICE
+function preselectService(val){
+  setTimeout(()=>{
+    document.getElementById('fserv').value = val;
+    document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+  },100);
+}
+
+// FORM
+function sendForm(e){
+  e.preventDefault();
+  const ok = document.getElementById('fok');
+  ok.style.display='block';
+  e.target.reset();
+  setTimeout(()=>ok.style.display='none',6000);
+}
+</script>
+</body>
+</html>
